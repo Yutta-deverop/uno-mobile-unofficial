@@ -1,0 +1,45 @@
+{
+  "name": "uno-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "UNO official-rules PWA with bots, online rooms and local Wi-Fi QR play",
+  "scripts": {
+    "dev": "concurrently -k -n web,ws -c cyan,magenta \"vite\" \"tsx watch server/index.ts\"",
+    "dev:web": "vite",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:https": "concurrently -k -n web,ws -c cyan,magenta \"cross-env VITE_HTTPS=1 vite\" \"cross-env HTTPS=1 tsx watch server/index.ts\"",
+    "build": "tsc --noEmit && vite build",
+    "build:pages": "cross-env VITE_BASE=/uno-mobile-unofficial/ tsc --noEmit && cross-env VITE_BASE=/uno-mobile-unofficial/ vite build",
+    "preview": "vite preview",
+    "start": "tsx server/index.ts",
+    "start:https": "cross-env HTTPS=1 tsx server/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "icons": "powershell -ExecutionPolicy Bypass -File scripts/generate-icons.ps1",
+    "gen-certs": "powershell -ExecutionPolicy Bypass -File scripts/generate-certs.ps1"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.7",
+    "@types/qrcode": "^1.5.5",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/ws": "^8.5.13",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^10.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "^2.1.8"
+  }
+}
