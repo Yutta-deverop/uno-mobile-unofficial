@@ -42,13 +42,34 @@ http://localhost:8787 で静的ファイルと WebSocket を同一プロセス�
 
 > `localhost` で開いた場合、QR には localhost が入るため他端末からは開けません。必ず LAN IP でアクセスしてください（設定画面にヒントを表示します）。
 
+## GitHub Pages で公開中
+
+**https://yutta-deverop.github.io/uno-mobile-unofficial/**
+
+- `main` への push で GitHub Actions（`.github/workflows/pages.yml`）が `npm run build:pages` を実行し、自動で再デプロイされます。
+- GitHub Pages は信頼済み HTTPS 配信のため、Android は「アプリをインストール」、iOS Safari は「共有 → ホーム画面に追加」でそのまま PWA として使えます（自己署名証明書のような警告は出ません）。
+- Pages は静的ホスティングのため、**ボット対戦とオフライン動作は完全に動きます**が、オンライン対戦の WebSocket サーバーは同梱されません。オンライン／近距離対戦は本プロジェクトのサーバー（`npm start`）を別途起動してアクセスしてください。
+
+### ローカルで HTTPS（実機インストール確認用）
+
+```bash
+npm run gen-certs   # 自己署名証明書を certs/ に生成（localhost + LAN IP 対応）
+npm run build && npm run start:https   # https://localhost:8787（LAN IP でも可）
+```
+
+自己署名証明書のためブラウザに警告が出ます。「詳細設定」→「安全でないページに移動する」で一度許可すれば、Service Worker とインストールが有効になります。開発用は `npm run dev:https`（https://localhost:5173）も使えます。
+
 ## コマンド
 
 | コマンド | 内容 |
 |----------|------|
 | `npm run dev` | Vite + WebSocket サーバー同時起動 |
+| `npm run dev:https` | HTTPS 版 dev（要 `gen-certs`） |
 | `npm run build` | 型チェック + 本番ビルド |
+| `npm run build:pages` | GitHub Pages 用ビルド（`/uno-mobile-unofficial/` 配下） |
 | `npm start` | 本番サーバー（要 build） |
+| `npm run start:https` | HTTPS 本番サーバー（要 build + `gen-certs`） |
+| `npm run gen-certs` | 開発用自己署名証明書の生成 |
 | `npm test` | エンジン / サーバーのユニットテスト |
 | `npm run typecheck` | TypeScript 型チェック |
 | `npm run icons` | PWA アイコン再生成（Windows） |
