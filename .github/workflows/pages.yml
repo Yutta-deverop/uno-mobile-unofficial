@@ -25,6 +25,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:pages
+        env:
+          # Optional: points online play at a separately deployed WS server
+          # (Settings > Secrets and variables > Actions > Variables).
+          VITE_WS_URL: ${{ vars.VITE_WS_URL }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

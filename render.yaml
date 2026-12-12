@@ -1,0 +1,15 @@
+# Render Blueprint for the authoritative WebSocket server (static dist + /ws).
+# Create via Render dashboard: New > Blueprint, select this repo, Apply.
+# Free plan sleeps after inactivity; the first connection then takes ~50s.
+services:
+  - type: web
+    name: uno-ws
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20

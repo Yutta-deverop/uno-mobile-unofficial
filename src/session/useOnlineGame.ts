@@ -47,6 +47,18 @@ function getOrCreateClientId(): string {
 }
 
 function wsUrl(): string {
+  // When deployed on a static host (e.g. GitHub Pages), the WebSocket server
+  // lives on a different origin. VITE_WS_URL (set via GitHub Actions variable
+  // or .env) points to it, e.g. "wss://uno-ws.onrender.com/ws". A bare origin
+  // ("https://uno-ws.onrender.com") is also accepted and normalised.
+  const configured = import.meta.env.VITE_WS_URL?.trim();
+  if (configured) {
+    const base = configured
+      .replace(/^https:\/\//i, 'wss://')
+      .replace(/^http:\/\//i, 'ws://')
+      .replace(/\/$/, '');
+    return base.endsWith('/ws') ? base : `${base}/ws`;
+  }
   const location = globalThis.location;
   if (!location) return 'ws://localhost:8787/ws';
   const protocol = location.protocol === 'https:' ? 'wss' : 'ws';
